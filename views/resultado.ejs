@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu animal favorito</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: linear-gradient(135deg, #8B62FF, #B794FF); color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; text-align: center; }
+        .container { padding: 50px; }
+        .emoji { font-size: 180px; margin-bottom: 40px; }
+        .frase { font-size: 80px; font-weight: bold; margin: 50px 0; }
+        .mensaje { font-size: 38px; line-height: 1.6; margin: 60px 0; }
+        a { padding: 20px 70px; background: white; color: #8B62FF; font-size: 28px; font-weight: bold; border-radius: 50px; text-decoration: none; }
+        a:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Emoji del animal -->
+    <div class="emoji">
+        <%
+            const clave = animal.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            const emojis = {
+                perro: "🐶", gato: "🐱", leon: "🦁", tigre: "🐯", panda: "🐼",
+                koala: "🐨", zorro: "🦊", lobo: "🐺", elefante: "🐘", delfin: "🐬",
+                conejo: "🐰", oso: "🐻", dragon: "🐉", aguila: "🦅", ballena: "🐳",
+                tiburon: "🦈", caballo: "🐴", jirafa: "🦒", mono: "🐵", pinguino: "🐧"
+            };
+        %>
+        <%= emojis[clave] || "🐾" %>
+    </div>
+
+    <!-- Nombre del animal -->
+    <div class="frase">
+        Tu animal favorito es: <%= animal.toUpperCase() %>
+    </div>
+
+    <!-- Mensaje divertido -->
+    <div class="mensaje">
+        <%
+            const mensajes = {
+                perro: "¡Guau guau! El mejor amigo del hombre nunca falla",
+                gato: "Miau... elegante, independiente y siempre gana",
+                leon: "¡ROOAR! El rey de la selva",
+                tigre: "Feroz, sigiloso y con rayas perfectas",
+                panda: "¡Tan adorable que hasta comes bambú por estilo!",
+                koala: "Duermes 20 horas al día",
+                dragon: "¡Legendario! Fuego, poder y alas imbatibles",
+                pinguino: "Elegante en esmoquin y rey del hielo"
+            };
+        %>
+        <%= mensajes[clave] || "¡Un animal único y espectacular!" %>
+    </div>
+
+    <a href="/">Probar otro animal</a>
+</div>
+</body>
+</html>
